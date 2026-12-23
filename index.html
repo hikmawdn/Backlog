@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="To-do">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#faf6f0,#130d0e);--card:light-dark(#fff,#1e1517);--ink:light-dark(#2a1318,#f3eaea);--mut:light-dark(#7d6a6c,#ad9c9e);--line:light-dark(#eee4dc,#35272a);--red:light-dark(#7a1430,#e3a0ae);--top:light-dark(#5c0f22,#3a0915);--gold:#d4af6a;--soft:light-dark(#f6e8ea,#2e1418);--late:light-dark(#c2410c,#f59e6b);--lsoft:light-dark(#fdeee5,#3a1d10);--serif:"DM Serif Display",Georgia,serif;--sw:280px}
+:root{color-scheme:light dark;--bg:light-dark(#faf6f0,#130d0e);--card:light-dark(#fff,#1e1517);--ink:light-dark(#2a1318,#f3eaea);--mut:light-dark(#7d6a6c,#ad9c9e);--line:light-dark(#eee4dc,#35272a);--red:light-dark(#7a1430,#e3a0ae);--top:light-dark(#5c0f22,#3a0915);--gold:#d4af6a;--soft:light-dark(#f6e8ea,#2e1418);--late:light-dark(#c2410c,#f59e6b);--lsoft:light-dark(#fdeee5,#3a1d10);--btn:light-dark(#7a1430,#8e1a38);--serif:"DM Serif Display",Georgia,serif;--sw:280px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
@@ -13,7 +13,8 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .w{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
-.btn{height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700}
+.btn:disabled{opacity:.6}
+.btn{height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--btn);color:#fff;font-weight:700}
 .sec{height:50px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:none;font-weight:600}
 .fld{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
 .fld input,.fld select{height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);font-size:16px;color:var(--ink);width:100%}
@@ -34,8 +35,6 @@ button{cursor:pointer}
 </style>
 <div id="gate" hidden><form class="gc" id="gform" autocomplete="on">
 <div class="logo" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
-<div id="g-url" hidden><h2>Hubungkan ke Google Sheets</h2><p style="margin:8px 0 14px">Tempel alamat Aplikasi web dari Google Apps Script (berakhiran <b>/exec</b>).</p>
-<label class="fld">Alamat Apps Script<input id="gu" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label></div>
 <div id="g-admin" hidden><h2>Buat akun admin</h2><p style="margin:8px 0 14px">Spreadsheet masih kosong. Akun pertama ini menjadi admin yang bisa menambah anggota tim.</p>
 <div style="display:grid;gap:12px"><label class="fld">Nama<input id="gan" autocomplete="name" placeholder="mis. Achsanul"></label>
 <label class="fld">Username<input id="gau" autocomplete="username" autocapitalize="none" placeholder="huruf kecil, mis. achsanul"></label>
@@ -46,7 +45,6 @@ button{cursor:pointer}
 <label class="fld">PIN<input id="glp" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6"></label></div></div>
 <div class="err" id="gerr" role="alert"></div>
 <button class="btn" id="gbtn">Lanjut</button>
-<button type="button" class="link" id="gchg" hidden>Ganti alamat spreadsheet</button>
 </form></div>
 
 <!-- ============ APLIKASI ============ -->
@@ -176,7 +174,7 @@ li.late{border-color:light-dark(#f3d3c4,#4e2a1a)}
 .ck{flex:none;width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
 .ck i{width:26px;height:26px;border:2.5px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .2s,border-color .2s}
 li.p1 .ck i{border-color:var(--red)}
-li.d .ck i{background:var(--red);border-color:var(--red)}
+li.d .ck i{background:var(--btn);border-color:var(--btn)}
 li.d .ck i::after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
 li.pop .ck i{animation:pop .4s}
 @keyframes pop{40%{transform:scale(1.35)}}
@@ -223,11 +221,11 @@ details p{margin:0 0 10px}
 #pv{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;font-size:13px}
 #pv:empty{display:none}
 .chip{padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600}
-.chip.a{background:var(--red);border-color:var(--red);color:#fff}
+.chip.a{background:var(--btn);border-color:var(--btn);color:#fff}
 .chip.x{border-color:var(--late);color:var(--late)}
 #f{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 8px 24px rgb(70 15 25/.12)}
 #q{flex:1;height:48px;border:0;background:none;padding:0 12px;font-size:16px;outline:none}
-.add{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center}
+.add{flex:none;width:48px;height:48px;border:0;border-radius:16px;background:var(--btn);color:#fff;display:grid;place-items:center}
 </style>
 <div class="dock"><div class="w"><div id="pv" aria-live="polite"></div>
 <form id="f"><input id="q" placeholder="Tambah tugas…" autocomplete="off" enterkeyhint="done" aria-label="Tugas baru"><button class="add" aria-label="Tambah tugas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></form></div></div>
@@ -369,7 +367,8 @@ const G=[['late','Terlambat'],['today','Hari ini'],['tom','Besok'],['week','7 ha
 const cmp=(a,b)=>a.done&&b.done?(b.doneAt||0)-(a.doneAt||0):(a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:(a.time||'99')<(b.time||'99')?-1:(a.time||'99')>(b.time||'99')?1:a.pri-b.pri||a.created-b.created;
 
 // ---------- data & server ----------
-let API=ls.get('todo2-api',''),TOKEN=ls.get('todo2-token',''),me=null,members=[],tasks=new Map();
+const API='https://script.google.com/macros/s/AKfycbwr8h_ny4lXuJKOzUBbMiFYpewZn_puj25Mgd93gSsVxdocNY1fJAPHPuzzCwdsHKnL/exec';
+let TOKEN=ls.get('todo2-token',''),me=null,members=[],tasks=new Map();
 let space=ls.get('todo2-space','pribadi'),member='',view='today',tag='',day='',cur=null,tt=0,clr=0,pend=new Map(),lastSync=0,offline=false,gmode='';
 async function call(action,data){
   const r=await fetch(API,{method:'POST',body:JSON.stringify({action,token:TOKEN,...(data||{})})});
@@ -509,15 +508,13 @@ const close=id=>{$(id).classList.remove('on');document.body.style.overflow='';if
 
 // ---------- gerbang ----------
 function gate(mode,err){
-  gmode=mode;$('app').hidden=true;$('gate').hidden=false;
-  for(const k of['url','admin','login'])$('g-'+k).hidden=k!=mode;
-  $('gerr').textContent=err||'';$('gbtn').textContent=mode=='url'?'Hubungkan':mode=='admin'?'Buat akun admin':'Masuk';$('gbtn').disabled=false;
-  $('gchg').hidden=mode=='url';
-  if(mode=='url')$('gu').value=API;
-  setTimeout(()=>$(mode=='url'?'gu':mode=='admin'?'gan':'glu').focus(),50);
+  gmode=mode;$('app').hidden=true;$('gate').hidden=false;$('toast').className='';
+  for(const k of['admin','login'])$('g-'+k).hidden=k!=mode;
+  $('gerr').textContent=err||'';$('gbtn').textContent=mode=='admin'?'Buat akun admin':'Masuk';$('gbtn').disabled=false;
+  setTimeout(()=>$(mode=='admin'?'gan':'glu').focus(),50);
 }
 async function checkGate(){
-  try{const j=await call('status');gate(j.hasUsers?'login':'admin')}catch(e){gate('url','Tidak bisa terhubung: '+e.message+' Periksa alamatnya dan pastikan akses Aplikasi web diatur ke "Siapa saja".')}
+  try{const j=await call('status');gate(j.hasUsers?'login':'admin')}catch(e){gate('login','Tidak bisa terhubung ke server: '+e.message+' Periksa koneksi internet, lalu muat ulang halaman.')}
 }
 function toLogin(msg){TOKEN='';ls.del('todo2-token');me=null;tasks=new Map();ls.del('todo2-cache');gate('login',msg)}
 function startApp(){
@@ -529,10 +526,6 @@ function startApp(){
 $('gform').onsubmit=async e=>{
   e.preventDefault();const b=$('gbtn');$('gerr').textContent='';
   try{
-    if(gmode=='url'){
-      const u=$('gu').value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\/.+\/exec/.test(u))throw new Error('Alamat harus dari script.google.com dan berakhiran /exec.');
-      API=u;ls.set('todo2-api',u);b.disabled=true;b.textContent='Menghubungkan…';await checkGate();return;
-    }
     if(gmode=='admin'){
       if($('gap').value!=$('gap2').value)throw new Error('Kedua PIN tidak sama.');
       b.disabled=true;b.textContent='Membuat akun…';
@@ -542,9 +535,8 @@ $('gform').onsubmit=async e=>{
     b.disabled=true;b.textContent='Masuk…';
     const j=await call('login',{username:$('glu').value.trim().toLowerCase(),pin:$('glp').value});
     TOKEN=j.token;me=j.me;ls.set('todo2-token',TOKEN);$('glp').value='';startApp();
-  }catch(err){$('gerr').textContent=err.message;b.disabled=false;b.textContent=gmode=='url'?'Hubungkan':gmode=='admin'?'Buat akun admin':'Masuk'}
+  }catch(err){$('gerr').textContent=err.message;b.disabled=false;b.textContent=gmode=='admin'?'Buat akun admin':'Masuk'}
 };
-$('gchg').onclick=()=>gate('url');
 
 // ---------- interaksi ----------
 const navClose=()=>$('app').classList.remove('nav');
@@ -633,7 +625,7 @@ $('mlist').onclick=async e=>{
 };
 
 // ---------- mulai ----------
-if(!API)gate('url');else if(!TOKEN)checkGate();else startApp();
+if(!TOKEN)checkGate();else startApp();
 setInterval(()=>{if(TOKEN&&document.visibilityState=='visible'&&![...pend.values()].length)refresh();else if(me)render()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible'&&TOKEN)refresh()});
 addEventListener('online',()=>TOKEN&&refresh());
